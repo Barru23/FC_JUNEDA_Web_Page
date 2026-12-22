@@ -20,6 +20,7 @@ import {
 import type { MembershipTierEntry } from "@/lib/memberships";
 import { ConsentCheckbox, LegalLink } from "@/components/legal/ConsentCheckbox";
 import { validaDni, validaIban, formatIban, normalitzaDni } from "@/lib/identitat";
+import { formatEur } from "@/lib/format";
 
 const TIER_ICONS = {
   Users,
@@ -300,7 +301,7 @@ export function SocisSection() {
                 <p className="text-sm leading-relaxed text-white/65">
                   Ja constes com a <strong className="text-white">{selectedTier.name}</strong> per
                   a la temporada {selectedTier.season}. La Junta revisarà les teves dades i
-                  domiciliarà la quota de {selectedTier.price_eur.toFixed(2)} € al compte que
+                  domiciliarà la quota de {formatEur(selectedTier.price_eur)} al compte que
                   ens has indicat. La confirmació per correu a {email} pot trigar uns minuts.
                 </p>
                 <p className="text-xs text-white/40">
@@ -444,7 +445,7 @@ export function SocisSection() {
                 >
                   Autoritzo el <strong>Club Futbol Juneda</strong> a enviar ordres a la meva
                   entitat bancària per carregar al compte indicat la quota anual de{" "}
-                  <strong>{selectedTier.price_eur.toFixed(2)} €</strong> de la modalitat{" "}
+                  <strong>{formatEur(selectedTier.price_eur)}</strong> de la modalitat{" "}
                   {selectedTier.name} (temporada {selectedTier.season}), i autoritzo el banc a
                   fer-ho. Com a client bancari tinc dret al reemborsament segons el contracte
                   amb el meu banc, i el puc sol·licitar en les 8 setmanes següents al càrrec.
@@ -492,7 +493,7 @@ export function SocisSection() {
 
               <p className="text-center text-[11px] text-white/40">
                 No es fa cap cobrament ara. El club domiciliarà la quota de{" "}
-                {selectedTier.price_eur.toFixed(2)} € al compte que has indicat.
+                {formatEur(selectedTier.price_eur)} al compte que has indicat.
               </p>
             </form>
             </>

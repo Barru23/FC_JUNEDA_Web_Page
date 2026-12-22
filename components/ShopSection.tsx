@@ -8,6 +8,7 @@ import { Modal } from "@/components/ui/Modal";
 import { serviceFeeEur } from "@/lib/fees";
 import { ConsentCheckbox, LegalLink } from "@/components/legal/ConsentCheckbox";
 import { Loader2, ShoppingBag, X } from "lucide-react";
+import { formatEur } from "@/lib/format";
 
 type ViewType = "front" | "back";
 
@@ -167,7 +168,7 @@ export function ShopSection() {
               }`}
             >
               <span className="block truncate text-sm font-bold text-white">{item.name}</span>
-              <span className="mt-1 block font-display text-lg font-extrabold text-brand">{Number(item.price_eur).toFixed(2)} €</span>
+              <span className="mt-1 block font-display text-lg font-extrabold text-brand">{formatEur(Number(item.price_eur))}</span>
             </button>
           ))}
         </div>
@@ -272,7 +273,7 @@ export function ShopSection() {
                   }}
                   className="h-5 w-5 accent-brand rounded cursor-pointer"
                 />
-                <span>Personalitzar dorsal (+0.00 €)</span>
+                <span>Personalitzar dorsal (+{formatEur(0)})</span>
               </label>
 
               {customize && (
@@ -303,7 +304,7 @@ export function ShopSection() {
                 Preu Total
               </span>
               <span className="font-display text-3xl font-extrabold text-white">
-                {price.toFixed(2)} €
+                {formatEur(price)}
               </span>
             </div>
             <button
@@ -362,15 +363,15 @@ export function ShopSection() {
                 )}
                 <div className="flex justify-between border-t border-white/10 pt-1.5">
                   <span>Preu:</span>
-                  <span className="text-white">{price.toFixed(2)} €</span>
+                  <span className="text-white">{formatEur(price)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Despeses de gestió:</span>
-                  <span className="text-white">{fee.toFixed(2)} €</span>
+                  <span className="text-white">{formatEur(fee)}</span>
                 </div>
                 <div className="flex justify-between border-t border-white/10 pt-1.5 font-semibold text-white">
                   <span>Total:</span>
-                  <span className="font-display text-sm text-brand">{total.toFixed(2)} €</span>
+                  <span className="font-display text-sm text-brand">{formatEur(total)}</span>
                 </div>
               </div>
 
@@ -460,7 +461,7 @@ export function ShopSection() {
                     {loading ? (
                       <><Loader2 size={14} className="animate-spin" /> Tramitant...</>
                     ) : (
-                      `Pagar ${total.toFixed(2)} €`
+                      `Pagar ${formatEur(total)}`
                     )}
                   </button>
                 </div>

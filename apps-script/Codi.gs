@@ -233,7 +233,7 @@ function enviarCorreu_(tipus, d) {
       files: [
         ['Modalitat', d.tierName],
         ['Temporada', d.season],
-        ['Quota anual a domiciliar', d.quotaAnual != null ? d.quotaAnual.toFixed(2) + ' €' : null]
+        ['Quota anual a domiciliar', d.quotaAnual != null ? formatEur(d.quotaAnual) : null]
       ],
       peu: "Si alguna dada no es correcta, respon aquest correu i ho corregim abans d'emetre el rebut."
     };
@@ -315,7 +315,7 @@ function plantilla_(c, total, ambEscut) {
       '<tr style="border-top:1px solid rgba(255,255,255,0.1);">' +
         '<td style="color:#fff;font-weight:700;font-size:16px;padding:12px 0 0;">Total pagat</td>' +
         '<td style="color:#e10600;font-weight:700;font-size:18px;text-align:right;padding-top:12px;">' +
-          Number(total).toFixed(2) + ' €' +
+          formatEur(total) +
         '</td>' +
       '</tr>';
   }
@@ -362,4 +362,11 @@ function escapar_(valor) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+/** Import a la manera catalana: "25,00 €", "1.234,50 €". Igual que lib/format.ts. */
+function formatEur(valor) {
+  var parts = Math.abs(Number(valor)).toFixed(2).split('.');
+  var enters = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return (Number(valor) < 0 ? '-' : '') + enters + ',' + parts[1] + ' €';
 }

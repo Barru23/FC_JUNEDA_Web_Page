@@ -4,6 +4,7 @@ import { financeTotals, madridMidnight } from "../lib/finance";
 import { purchaseTotals } from "../lib/purchase-totals";
 import { buildCsv } from "../lib/csv";
 import { salesOpen, parseEventDate, eventIsPast } from "../lib/event-status";
+import { formatEur } from "../lib/format";
 import { reservationAction } from "../lib/reconciliation";
 import { readJson, sameOrigin } from "../lib/request-security";
 import { NextRequest } from "next/server";
@@ -61,4 +62,8 @@ test('an event disappears the day after it happens, in Madrid time',()=>{
   assert.equal(eventIsPast(date,new Date('2026-09-27T21:59:00Z')),false); // 23:59 a Juneda
   assert.equal(eventIsPast(date,new Date('2026-09-27T22:01:00Z')),true);  // 00:01 de l'endema
   assert.equal(eventIsPast('Data per confirmar',new Date('2030-01-01T00:00:00Z')),false);
+});
+test('prices use the Catalan decimal comma',()=>{
+  assert.equal(formatEur(25),'25,00 €');assert.equal(formatEur(0.5),'0,50 €');
+  assert.equal(formatEur(1234.5),'1.234,50 €');assert.equal(formatEur(110,0),'110 €');assert.equal(formatEur(-4.4),'-4,40 €');
 });

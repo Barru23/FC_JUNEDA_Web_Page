@@ -7,6 +7,7 @@ import type { ClubEvent } from "@/lib/data";
 import { serviceFeeEur } from "@/lib/fees";
 import { salesOpen, eventStatusLabel } from "@/lib/event-status";
 import { CalendarDays, MapPin, UtensilsCrossed } from "lucide-react";
+import { formatEur } from "@/lib/format";
 
 export function EventsSection() {
   const [events, setEvents] = useState<ClubEvent[]>([]);
@@ -108,13 +109,13 @@ export function EventsSection() {
 
                 <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4">
                   <div className="flex flex-col">
-                    <span className="font-display text-xl font-bold text-white">{Number(event.price).toFixed(2)} €</span>
+                    <span className="font-display text-xl font-bold text-white">{formatEur(Number(event.price))}</span>
                     {/* La gestio es calcula sobre el total de la comanda, no per
                         tiquet, aixi que aqui ensenyem la d'un sol tiquet -- que
                         es el preu que acompanya. El desglos exacte surt al
                         resum d'abans de pagar. */}
                     <span className="text-xs text-white/55">
-                      + {serviceFeeEur(event.price).toFixed(2)} € de gestió
+                      + {formatEur(serviceFeeEur(event.price))} de gestió
                     </span>
                   </div>
                   <span className={`rounded-full border px-3 py-1 text-xs ${soldOut ? "border-white/10 text-white/55" : "border-brand/30 bg-brand/10 text-brand-light"}`}>

@@ -17,6 +17,7 @@ import { Crest } from "@/components/Crest";
 import { Modal } from "@/components/ui/Modal";
 import { eventStatusLabel, parseEventDate } from "@/lib/event-status";
 import { downloadCsv } from "@/lib/csv";
+import { formatEur } from "@/lib/format";
 
 const TYPE_LABELS: Record<string, string> = {
   event: "Tiquet d'esdeveniment",
@@ -209,7 +210,7 @@ function PurchaseRow({ p }: { p: Purchase }) {
         <p className={`text-xs truncate ${tc.color}`}>{tc.label}</p>
       </div>
       <div className="text-right shrink-0">
-        <p className="font-bold text-white">{p.amount_eur.toFixed(2)} €</p>
+        <p className="font-bold text-white">{formatEur(p.amount_eur)}</p>
         <div className="flex items-center justify-end gap-1">
           {p.payment_status === "completed" ? (
             <><CheckCircle size={10} className="text-green-400" /><span className="text-xs text-green-400">Pagat</span></>
@@ -247,7 +248,7 @@ function SociRow({ s, onStatus }: { s: DbSociRegistration; onStatus: (id: string
         </div>
         <div className="shrink-0 text-right">
           <p className="font-bold text-white">
-            {s.price_eur != null ? `${Number(s.price_eur).toFixed(2)} €` : "—"}
+            {s.price_eur != null ? formatEur(Number(s.price_eur)) : "—"}
           </p>
           <div className={`flex items-center justify-end gap-1 text-xs ${estat.cls}`}>
             <estat.Icon size={10} /> {estat.text}
@@ -853,10 +854,10 @@ export default function AdminDashboard() {
           <StatCard
             icon={Euro}
             label="Import base de les vendes"
-            value={`${stats?.total_revenue?.toFixed(2) ?? "—"} €`}
+            value={stats?.total_revenue != null ? formatEur(stats.total_revenue) : "— €"}
             sub={
               stats?.fees_collected
-                ? `Més ${stats.fees_collected.toFixed(2)} € de gestió cobrats als compradors`
+                ? `Més ${formatEur(stats.fees_collected)} de gestió cobrats als compradors`
                 : "Pagaments confirmats"
             }
             color="brand"
@@ -970,7 +971,7 @@ export default function AdminDashboard() {
                       </div>
                     </div>
                     <div className="flex items-center justify-between text-xs text-white/40 mb-2">
-                      <span className="font-display text-lg font-bold text-white">{p.price_eur.toFixed(2)} €</span>
+                      <span className="font-display text-lg font-bold text-white">{formatEur(p.price_eur)}</span>
                       <span className="flex items-center gap-1"><PackageCheck size={12} /> {totalStock} unitats</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5 text-[10px] text-white/40">
@@ -1063,14 +1064,14 @@ export default function AdminDashboard() {
                 <span className="text-xs text-white/40">Ingressos Esdeveniments</span>
                 <Calendar size={14} className="text-brand" />
               </div>
-              <p className="font-display text-2xl font-bold">{stats.event_revenue.toFixed(2)} €</p>
+              <p className="font-display text-2xl font-bold">{formatEur(stats.event_revenue)}</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
               <div className="flex items-center justify-between mb-1">
                 <span className="text-xs text-white/40">Ingressos Botiga</span>
                 <ShoppingBag size={14} className="text-blue-400" />
               </div>
-              <p className="font-display text-2xl font-bold">{stats.merch_revenue.toFixed(2)} €</p>
+              <p className="font-display text-2xl font-bold">{formatEur(stats.merch_revenue)}</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
               <div className="flex items-center justify-between mb-1">
@@ -1078,11 +1079,11 @@ export default function AdminDashboard() {
                 <Landmark size={14} className="text-yellow-400" />
               </div>
               <p className="font-display text-2xl font-bold">
-                {socis
-                  .filter((s) => s.status === "pending")
-                  .reduce((acc, s) => acc + Number(s.price_eur ?? 0), 0)
-                  .toFixed(2)}{" "}
-                €
+                {formatEur(
+                  socis
+                    .filter((s) => s.status === "pending")
+                    .reduce((acc, s) => acc + Number(s.price_eur ?? 0), 0),
+                )}
               </p>
               <p className="mt-1 text-[11px] text-white/35">Encara no cobrades</p>
             </div>

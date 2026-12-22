@@ -8,6 +8,7 @@ import { Modal } from "@/components/ui/Modal";
 import { serviceFeeEur } from "@/lib/fees";
 import { ConsentCheckbox, LegalLink } from "@/components/legal/ConsentCheckbox";
 import { MAX_TICKETS_PER_ORDER, salesOpen } from "@/lib/event-status";
+import { formatEur } from "@/lib/format";
 
 const DIETARY_OPTIONS = [
   "Cap intolerància",
@@ -238,11 +239,11 @@ export function BookingDrawer({
               <SummaryRow label="Tiquets" value={String(quantity)} />
               <SummaryRow label="Dietètica" value={dietary} />
               <SummaryRow label="Correu" value={email} />
-              <SummaryRow label="Preu base" value={`${baseTotal.toFixed(2)} €`} />
-              <SummaryRow label="Despeses de gestió" value={`${fee.toFixed(2)} €`} />
+              <SummaryRow label="Preu base" value={formatEur(baseTotal)} />
+              <SummaryRow label="Despeses de gestió" value={formatEur(fee)} />
               <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-4">
                 <span className="text-white/50">Total</span>
-                <span className="font-display text-xl font-bold">{total.toFixed(2)} €</span>
+                <span className="font-display text-xl font-bold">{formatEur(total)}</span>
               </div>
               <div className="mt-1 flex flex-col gap-2.5">
                 <ConsentCheckbox
@@ -310,7 +311,7 @@ export function BookingDrawer({
             {loading ? (
               <><Loader2 size={16} className="animate-spin" /> Processant...</>
             ) : step < 4 ? "Continuar" : (
-              `Pagar ${total.toFixed(2)} €`
+              `Pagar ${formatEur(total)}`
             )}
           </button>
         </div>
