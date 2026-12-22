@@ -10,11 +10,11 @@ import { ConsentCheckbox, LegalLink } from "@/components/legal/ConsentCheckbox";
 import { MAX_TICKETS_PER_ORDER, salesOpen } from "@/lib/event-status";
 
 const DIETARY_OPTIONS = [
-  "Cap intolerancia",
-  "Vegetaria",
-  "Vega",
+  "Cap intolerància",
+  "Vegetarià",
+  "Vegà",
   "Sense gluten",
-  "Sense lactics",
+  "Sense làctics",
 ];
 
 export function BookingDrawer({
@@ -38,7 +38,7 @@ export function BookingDrawer({
   // Nomes per mostrar-lo: el servidor el torna a calcular amb el preu de
   // Supabase, aixi que aquest numero no pot alterar el que es cobra.
   // Nomes les opcions diferents de la primera poden revelar una condicio de
-  // salut (celiaquia, intolerancia). "Cap intolerancia" no diu res de ningu i
+  // salut (celiaquia, intolerancia). "Cap intolerància" no diu res de ningu i
   // no ha de demanar cap consentiment addicional.
   const dieteticaSensible = dietary !== DIETARY_OPTIONS[0];
   const potPagar = acceptaCondicions && (!dieteticaSensible || acceptaDietetica);

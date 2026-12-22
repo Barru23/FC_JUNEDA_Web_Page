@@ -68,10 +68,13 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
     fetchData();
   }, [fetchData]);
 
+  // Les reserves d'abans de desembre de 2026 es van desar sense accents
+  // ("Cap intolerancia", "Vegetaria"): es comparen sense diacritics.
+  const senseAccents = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const filteredPurchases = purchases.filter((p) => {
     if (dietaryFilter === "all") return true;
-    if (dietaryFilter === "intolerances") return p.dietary && p.dietary !== "Cap intolerància";
-    return p.dietary === dietaryFilter;
+    if (dietaryFilter === "intolerances") return !!p.dietary && senseAccents(p.dietary) !== "cap intolerancia";
+    return !!p.dietary && senseAccents(p.dietary) === senseAccents(dietaryFilter);
   });
 
   // La llista de sota ensenya totes les compres, pendents incloses, perque la
