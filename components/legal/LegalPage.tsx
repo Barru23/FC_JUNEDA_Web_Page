@@ -27,7 +27,7 @@ export function LegalPage({
 
       <div className="mt-8 flex items-center gap-4">
         <Crest className="h-12 w-8 shrink-0" />
-        <h1 className="font-display text-3xl font-black uppercase tracking-tight text-white md:text-4xl">
+        <h1 className="font-display text-2xl font-black uppercase tracking-tight text-white sm:text-3xl md:text-4xl">
           {title}
         </h1>
       </div>
