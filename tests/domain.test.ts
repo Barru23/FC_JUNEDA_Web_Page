@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { financeTotals, madridMidnight } from "../lib/finance";
 import { purchaseTotals } from "../lib/purchase-totals";
 import { buildCsv } from "../lib/csv";
-import { salesOpen } from "../lib/event-status";
+import { salesOpen, parseEventDate, eventIsPast } from "../lib/event-status";
 import { reservationAction } from "../lib/reconciliation";
 import { readJson, sameOrigin } from "../lib/request-security";
 import { NextRequest } from "next/server";
@@ -44,4 +44,21 @@ test('mutations require the configured origin and bounded JSON bodies',async()=>
   assert.equal(sameOrigin(new NextRequest('https://club.example/api/socis',{headers:{origin:'https://club.example'}})),true);
   await assert.rejects(()=>readJson(new NextRequest('https://club.example/api/socis',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({note:'x'.repeat(9000)})})),/massa gran/);
   await assert.rejects(()=>readJson(new NextRequest('https://club.example/api/socis',{method:'POST',headers:{'content-type':'application/json'},body:'null'})),/no vàlida/);
+});
+
+test('event dates written in Catalan are understood',()=>{
+  assert.equal(parseEventDate('Diumenge, 27 de setembre de 2026'),'2026-09-27');
+  assert.equal(parseEventDate("Dissabte, 3 d'octubre de 2026"),'2026-10-03');
+  assert.equal(parseEventDate('12 d’abril de 2027'),'2027-04-12');
+  assert.equal(parseEventDate('1 de març de 2027'),'2027-03-01');
+  assert.equal(parseEventDate('27/09/2026'),'2026-09-27');
+  assert.equal(parseEventDate('2026-09-27'),'2026-09-27');
+  assert.equal(parseEventDate('31 de febrer de 2027'),null);
+  assert.equal(parseEventDate('Pendent de confirmar'),null);
+});
+test('an event disappears the day after it happens, in Madrid time',()=>{
+  const date='Diumenge, 27 de setembre de 2026';
+  assert.equal(eventIsPast(date,new Date('2026-09-27T21:59:00Z')),false); // 23:59 a Juneda
+  assert.equal(eventIsPast(date,new Date('2026-09-27T22:01:00Z')),true);  // 00:01 de l'endema
+  assert.equal(eventIsPast('Data per confirmar',new Date('2030-01-01T00:00:00Z')),false);
 });

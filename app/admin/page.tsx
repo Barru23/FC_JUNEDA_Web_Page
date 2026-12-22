@@ -15,7 +15,7 @@ import { getSheetUrl } from "@/lib/sheets-link";
 import { FinanceSummary } from "@/components/admin/FinanceSummary";
 import { Crest } from "@/components/Crest";
 import { Modal } from "@/components/ui/Modal";
-import { eventStatusLabel } from "@/lib/event-status";
+import { eventStatusLabel, parseEventDate } from "@/lib/event-status";
 import { downloadCsv } from "@/lib/csv";
 
 const TYPE_LABELS: Record<string, string> = {
@@ -379,6 +379,11 @@ function EventModal({ event, onClose, onSaved }: { event?: AdminEvent; onClose: 
           <div>
             <label className="label">Data *</label>
             <input className={inputCls} value={form.date} onChange={e => set("date", e.target.value)} required placeholder="28 de setembre de 2026" />
+            <p className={`mt-1 text-[11px] ${form.date && !parseEventDate(form.date) ? "text-amber-400" : "text-white/50"}`}>
+              {form.date && !parseEventDate(form.date)
+                ? "No s'hi reconeix cap data: l'esdeveniment no s'amagarà sol quan hagi passat."
+                : "Escriu el dia, el mes i l'any: la web l'amaga sola l'endemà."}
+            </p>
           </div>
           <div>
             <label className="label">Tipus</label>

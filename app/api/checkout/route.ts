@@ -5,7 +5,7 @@ import { getSupabaseAdmin } from "@/lib/supabase";
 import { serviceFeeCents } from "@/lib/fees";
 import { getSiteUrl } from "@/lib/site-url";
 import { limitRequest, readJson, RequestError, sameOrigin } from "@/lib/request-security";
-import { MAX_TICKETS_PER_ORDER } from "@/lib/event-status";
+import { MAX_TICKETS_PER_ORDER, eventIsPast } from "@/lib/event-status";
 
 // Sessions de Stripe creades per IP durant la vida d'una reserva (31 min). Es
 // compten nomes les que arriben a reservar inventari, no els errors de
@@ -144,7 +144,7 @@ export async function POST(req: NextRequest) {
 
       if (eventError) throw eventError;
       if (!eventRow) return NextResponse.json({ error: "Esdeveniment no trobat" }, { status: 404 });
-      if (eventRow.status !== "active") {
+      if (eventRow.status !== "active" || eventIsPast(eventRow.date)) {
         return NextResponse.json({ error: "Aquest esdeveniment ja no està disponible" }, { status: 409 });
       }
       if (eventRow.spots_remaining < ticketQuantity) {
