@@ -74,7 +74,7 @@ export function EventsSection() {
                 >
                   {event.imageUrl && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={event.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                    <img src={event.imageUrl} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                   )}
                   {soldOut && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/60">

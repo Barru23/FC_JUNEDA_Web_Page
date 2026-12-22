@@ -187,7 +187,7 @@ export function ShopSection() {
           {product.image_url ? (
             <div className="flex h-[340px] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white sm:h-[450px] md:h-[550px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={product.image_url} alt={product.name} className="h-full w-full object-contain" />
+              <img src={product.image_url} alt={product.name} loading="lazy" decoding="async" className="h-full w-full object-contain" />
             </div>
           ) : product.slug === "1a-equipacio" ? (
             <KitViewer2D view={view} onViewChange={setView} />

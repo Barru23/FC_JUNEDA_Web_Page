@@ -76,7 +76,6 @@ export function KitViewer2D({ view, onViewChange }: KitViewer2DProps) {
                   fill
                   sizes="(max-width: 768px) 90vw, 45vw"
                   className="object-contain drop-shadow-[0_8px_30px_rgba(225,6,0,0.3)]"
-                  priority
                   draggable={false}
                 />
               </div>
@@ -97,7 +96,6 @@ export function KitViewer2D({ view, onViewChange }: KitViewer2DProps) {
                   fill
                   sizes="(max-width: 768px) 90vw, 45vw"
                   className="object-contain drop-shadow-[0_8px_30px_rgba(225,6,0,0.3)]"
-                  priority
                   draggable={false}
                 />
               </div>
