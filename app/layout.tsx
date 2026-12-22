@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Syne, Inter } from "next/font/google";
 import "./globals.css";
 import { getSiteUrl } from "@/lib/site-url";
-import { ADRECA_COMPLETA, CLUB } from "@/lib/legal";
+import { CLUB } from "@/lib/legal";
+import { SHARE_IMAGE, SITE_NAME } from "@/lib/seo";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -16,32 +17,35 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const HOME_TITLE = "CF Juneda — Club de futbol de Juneda (Lleida) · Temporada 26/27";
+const HOME_DESCRIPTION =
+  "Web oficial del Club Futbol Juneda, futbol a Juneda (les Garrigues) a Segona Catalana: fes-te soci, botiga, esdeveniments, plantilla i calendari 26/27.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "CF Juneda — Temporada 26/27",
+    default: HOME_TITLE,
     template: "%s · CF Juneda",
   },
-  description:
-    "Web oficial del Club Futbol Juneda: botiga, esdeveniments, socis, plantilla i calendari de lliga 2026/27.",
+  description: HOME_DESCRIPTION,
   alternates: { canonical: "/" },
-  keywords: ["CF Juneda", "Club Futbol Juneda", "futbol", "Juneda", "Segona Catalana"],
+  keywords: ["CF Juneda", "Club Futbol Juneda", "futbol", "Juneda", "Les Garrigues", "Lleida", "Segona Catalana"],
   authors: [{ name: CLUB.nom }],
   creator: CLUB.nom,
   openGraph: {
     type: "website",
     locale: "ca_ES",
     url: "/",
-    siteName: CLUB.nom,
-    title: "CF Juneda — Temporada 26/27",
-    description: "Botiga, esdeveniments, socis, plantilla i calendari oficial del CF Juneda.",
-    images: [{ url: "/data/Logo_cutout.png", alt: "Escut del Club Futbol Juneda" }],
+    siteName: SITE_NAME,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary",
-    title: "CF Juneda — Temporada 26/27",
-    description: "Web oficial del Club Futbol Juneda.",
-    images: ["/data/Logo_cutout.png"],
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [SHARE_IMAGE.url],
   },
 };
 
@@ -62,10 +66,18 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "SportsOrganization",
     name: CLUB.nom,
+    alternateName: "CF Juneda",
     url: getSiteUrl(),
-    logo: `${getSiteUrl()}/data/Logo_cutout.png`,
+    logo: `${getSiteUrl()}${SHARE_IMAGE.url}`,
     email: CLUB.email,
-    address: ADRECA_COMPLETA,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: CLUB.adreca,
+      postalCode: CLUB.codiPostal,
+      addressLocality: CLUB.poblacio,
+      addressRegion: CLUB.provincia,
+      addressCountry: "ES",
+    },
     sport: "Football",
   };
 

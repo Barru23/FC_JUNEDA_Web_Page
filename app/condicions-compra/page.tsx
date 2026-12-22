@@ -3,13 +3,14 @@ import Link from "next/link";
 import { LegalPage, Section, Bullets } from "@/components/legal/LegalPage";
 import { CLUB, ADRECA_COMPLETA } from "@/lib/legal";
 import { STRIPE_PERCENT, STRIPE_FIXED_EUR, ROUNDING_STEP_EUR } from "@/lib/fees";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Condicions de compra — Club Futbol Juneda",
+export const metadata: Metadata = pageMetadata({
+  title: "Condicions de compra",
   description:
     "Condicions de contractació de les entrades, el material esportiu i les quotes de soci del Club Futbol Juneda.",
-  alternates: { canonical: "/condicions-compra" },
-};
+  path: "/condicions-compra",
+});
 
 export default function CondicionsPage() {
   const percent = (STRIPE_PERCENT * 100).toString().replace(".", ",");
