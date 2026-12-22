@@ -14,6 +14,7 @@ import {
   Users,
   XCircle,
 } from "lucide-react";
+import { formatEur } from "@/lib/format";
 
 type PageStatus = "checking" | "paid" | "processing" | "failed" | "invalid";
 
@@ -169,7 +170,7 @@ function SuccessContent() {
           {data?.amountTotal !== undefined && (
             <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3">
               <span className="text-white/50">Total pagat</span>
-              <span className="font-display text-lg font-bold text-white">{data.amountTotal.toFixed(2)} €</span>
+              <span className="font-display text-lg font-bold text-white">{formatEur(data.amountTotal)}</span>
             </div>
           )}
         </div>
@@ -215,7 +216,7 @@ function StatusShell({ children }: { children: React.ReactNode }) {
         className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center"
       >
         {children}
-        <p className="mt-4 text-xs text-white/25">Club Futbol Juneda · Som-hi Rojos! 🔴</p>
+        <p className="mt-4 text-xs text-white/50">Club Futbol Juneda · Som-hi Rojos! 🔴</p>
       </motion.section>
     </main>
   );

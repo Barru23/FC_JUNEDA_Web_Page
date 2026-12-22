@@ -107,7 +107,7 @@ export function TacticalPitchRoster() {
     <section ref={sectionRef} id="plantilla" className="relative z-10 px-4 py-20 md:px-10">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-8">
         <div>
-          <SectionHeading label="Plantilla 26/27" title="Tactical 3D Pitch Roster" />
+          <SectionHeading label="Plantilla 26/27" title="Plantilla i Cos Tècnic" />
           <p className="max-w-xl text-sm leading-relaxed text-white/55">
             Camp tàctic horitzontal: porters, defenses, migcampistes i davanters
             d&apos;esquerra a dreta. Clica qualsevol línia o el cos tècnic per desplegar-la

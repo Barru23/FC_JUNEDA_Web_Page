@@ -9,6 +9,7 @@ import type { Purchase } from "@/lib/data";
 import { Crest } from "@/components/Crest";
 import { downloadCsv } from "@/lib/csv";
 import { getSheetUrl } from "@/lib/sheets-link";
+import { formatEur } from "@/lib/format";
 
 
 
@@ -68,10 +69,13 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
     fetchData();
   }, [fetchData]);
 
+  // Les reserves d'abans de desembre de 2026 es van desar sense accents
+  // ("Cap intolerancia", "Vegetaria"): es comparen sense diacritics.
+  const senseAccents = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const filteredPurchases = purchases.filter((p) => {
     if (dietaryFilter === "all") return true;
-    if (dietaryFilter === "intolerances") return p.dietary && p.dietary !== "Cap intolerància";
-    return p.dietary === dietaryFilter;
+    if (dietaryFilter === "intolerances") return !!p.dietary && senseAccents(p.dietary) !== "cap intolerancia";
+    return !!p.dietary && senseAccents(p.dietary) === senseAccents(dietaryFilter);
   });
 
   // La llista de sota ensenya totes les compres, pendents incloses, perque la
@@ -169,7 +173,7 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
             <div className="flex items-center gap-3">
               <div className="rounded-xl border border-white/10 bg-black/30 px-4 py-2 text-right">
                 <span className="block text-[10px] uppercase tracking-wider text-white/40">Recaptació</span>
-                <span className="font-display text-xl font-bold text-white">{totalRevenue.toFixed(2)} €</span>
+                <span className="font-display text-xl font-bold text-white">{formatEur(totalRevenue)}</span>
                 <span className="block text-[10px] text-white/35">
                   {pendents > 0 ? `${pendents} pendent${pendents === 1 ? "" : "s"} sense comptar` : "Només compres pagades"}
                 </span>
@@ -260,7 +264,7 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
                             <span className="text-xs text-white/35">Estàndard</span>
                           )}
                         </td>
-                        <td className="py-3.5 text-right font-semibold text-white">{p.amount_eur.toFixed(2)} €</td>
+                        <td className="py-3.5 text-right font-semibold text-white">{formatEur(p.amount_eur)}</td>
                         <td className="py-3.5 text-center text-xs">
                           {p.payment_method === "cash" ? (
                             <span className="rounded-md bg-white/10 px-2 py-0.5 text-white/70">Efectiu 💵</span>

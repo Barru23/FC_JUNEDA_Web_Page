@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage, Section, DataRow } from "@/components/legal/LegalPage";
 import { CLUB, ADRECA_COMPLETA } from "@/lib/legal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Avís legal — Club Futbol Juneda",
+export const metadata: Metadata = pageMetadata({
+  title: "Avís legal",
   description: "Dades identificatives i condicions d'ús del web del Club Futbol Juneda.",
-  alternates: { canonical: "/avis-legal" },
-};
+  path: "/avis-legal",
+});
 
 export default function AvisLegalPage() {
   return (

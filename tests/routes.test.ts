@@ -44,7 +44,7 @@ test("event checkout caps tickets per order and open holds per client before rea
       return json([{allowed:scopes.length%2===1,retry_after:60}]);
     }
     assert.ok(url.pathname.endsWith('/events'));
-    return json([{id:'00000000-0000-4000-8000-000000000001',status:'active',spots_remaining:100,price_eur:15,title:'Dinar',date:'2026-11-01',location:'Juneda'}]);
+    return json([{id:'00000000-0000-4000-8000-000000000001',status:'active',spots_remaining:100,price_eur:15,title:'Dinar',date:'2099-11-01',location:'Juneda'}]);
   });
   const body={type:'event',eventId:'dinar',guestName:'Test local',email:'test@example.com'};
   assert.equal((await checkout(request('/api/checkout',{...body,quantity:11}))).status,400);

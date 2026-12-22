@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, Section, DataRow, Bullets } from "@/components/legal/LegalPage";
 import { CLUB, ADRECA_COMPLETA, CONSERVACIO } from "@/lib/legal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Política de privacitat — Club Futbol Juneda",
+export const metadata: Metadata = pageMetadata({
+  title: "Política de privacitat",
   description: "Com tracta el Club Futbol Juneda les dades personals dels socis i compradors.",
-  alternates: { canonical: "/privacitat" },
-};
+  path: "/privacitat",
+});
 
 export default function PrivacitatPage() {
   return (
