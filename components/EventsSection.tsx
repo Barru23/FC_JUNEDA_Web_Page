@@ -113,11 +113,11 @@ export function EventsSection() {
                         tiquet, aixi que aqui ensenyem la d'un sol tiquet -- que
                         es el preu que acompanya. El desglos exacte surt al
                         resum d'abans de pagar. */}
-                    <span className="text-xs text-white/35">
+                    <span className="text-xs text-white/55">
                       + {serviceFeeEur(event.price).toFixed(2)} € de gestió
                     </span>
                   </div>
-                  <span className={`rounded-full border px-3 py-1 text-xs ${soldOut ? "border-white/10 text-white/30" : "border-brand/30 bg-brand/10 text-brand-light"}`}>
+                  <span className={`rounded-full border px-3 py-1 text-xs ${soldOut ? "border-white/10 text-white/55" : "border-brand/30 bg-brand/10 text-brand-light"}`}>
                     {soldOut ? closedLabel : `${event.spotsLeft} places`}
                   </span>
                 </div>

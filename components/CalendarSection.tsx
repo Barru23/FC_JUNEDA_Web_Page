@@ -41,7 +41,7 @@ function MatchRow({ match, isNext }: { match: LeagueMatch; isNext: boolean }) {
       }`}
     >
       <div className="row-span-2 flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg border border-white/10 bg-black/30 sm:row-span-1 sm:h-12 sm:w-14">
-        <span className="text-[9px] font-bold uppercase tracking-wider text-white/35">Jornada</span>
+        <span className="text-[9px] font-bold uppercase tracking-wider text-white/55">Jornada</span>
         <span className="font-display text-lg font-extrabold text-white">{match.round}</span>
       </div>
 

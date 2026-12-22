@@ -44,7 +44,7 @@ export function Footer() {
         </nav>
       </div>
 
-      <p className="mx-auto mt-8 max-w-6xl text-[11px] text-white/25">
+      <p className="mx-auto mt-8 max-w-6xl text-[11px] text-white/50">
         © {new Date().getFullYear()} {CLUB.nom}. Entitat esportiva sense ànim de lucre.
       </p>
     </footer>

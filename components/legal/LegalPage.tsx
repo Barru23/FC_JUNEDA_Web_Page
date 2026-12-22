@@ -34,7 +34,7 @@ export function LegalPage({
 
       {intro && <p className="mt-4 text-sm leading-relaxed text-white/60">{intro}</p>}
 
-      <p className="mt-2 text-xs text-white/35">
+      <p className="mt-2 text-xs text-white/55">
         Darrera actualització: {ULTIMA_ACTUALITZACIO}
       </p>
 

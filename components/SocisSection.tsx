@@ -355,7 +355,7 @@ export function SocisSection() {
                       copia&apos;l tal com surt al document.
                     </span>
                   ) : (
-                    <span className="text-[11px] text-white/35">
+                    <span className="text-[11px] text-white/55">
                       Amb la lletra. Si comença per zero, no cal que l&apos;escriguis.
                     </span>
                   )}
