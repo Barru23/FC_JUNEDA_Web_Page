@@ -118,8 +118,7 @@ function createPitchTexture(): THREE.CanvasTexture | null {
 /**
  * Tileable blade-of-grass normal map — a height field of short vertical
  * streaks (random length/offset, like mown blades) run through a Sobel
- * gradient, the same technique lib/fabric-normal.ts uses for the shirt's
- * knit weave. Without this the turf reads as flat painted colour no matter
+ * gradient. Without this the turf reads as flat painted colour no matter
  * how good the marking artwork is.
  */
 function createGrassNormalMap(): THREE.CanvasTexture {
